@@ -1,0 +1,59 @@
+# Alpha Beta Pruning Algorithm
+nodes_visited = 0
+
+def alpha_beta(depth, index, maximizing,
+               alpha, beta, values):
+
+    global nodes_visited
+    nodes_visited += 1
+
+    if depth == 2:
+        return values[index]
+
+    if maximizing:
+        best = float("-inf")
+
+        for i in range(2):
+            value = alpha_beta(
+                depth + 1, index * 2 + i,
+                False, alpha, beta, values
+            )
+
+            best = max(best, value)
+            alpha = max(alpha, best)
+
+            if beta <= alpha:
+                print("Pruning at node:", index)
+                break
+
+        return best
+
+    else:
+        best = float("inf")
+
+        for i in range(2):
+            value = alpha_beta(
+                depth + 1, index * 2 + i,
+                True, alpha, beta, values
+            )
+
+            best = min(best, value)
+            beta = min(beta, best)
+
+            if beta <= alpha:
+                print("Pruning at node:", index)
+                break
+
+        return best
+
+
+values = [6, 9, 3, 5]
+
+result = alpha_beta(
+    0, 0, True,
+    float("-inf"), float("inf"), values
+)
+
+print("Leaf Values:", values)
+print("Optimal Value:", result)
+print("Total Nodes Visited:", nodes_visited)
